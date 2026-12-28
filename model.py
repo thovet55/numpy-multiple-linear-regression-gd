@@ -128,8 +128,17 @@ def epoch_train_val_losses(X_train, y_train, X_val, y_val, weights):
     """
     return mse_loss(y_train,predict_linear(X_train,weights)),mse_loss(y_val,predict_linear(X_val,weights))
 
-# Step 14 - update_early_stop_state (not yet solved)
-# TODO: implement
+# Step 14 - update_early_stop_state
+def update_early_stop_state(val_loss, best_val_loss, wait, weights, best_weights, patience):
+    if val_loss < best_val_loss:
+        best_val_loss = val_loss
+        best_weights = np.copy(weights)
+        wait = 0
+        stop = False
+    else:
+        wait += 1
+        stop = wait >= patience
+    return best_val_loss, wait, best_weights, stop
 
 # Step 15 - init_training_state (not yet solved)
 # TODO: implement
